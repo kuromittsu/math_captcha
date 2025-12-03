@@ -1,0 +1,30 @@
+# https://taskfile.dev
+
+version: "3"
+
+vars:
+  BUILD_DIR: ./build/
+  FONT_DIR: ./build/fonts/
+
+tasks:
+  math_build:
+    aliases: [mathb]
+    cmds:
+      - go build -o "{{.BUILD_DIR}}math_captcha.exe" ./cmd/math/
+
+  test_base64:
+    aliases: [tbase64]
+    cmds:
+      - task: mathb
+      - "{{.BUILD_DIR}}math_captcha.exe --a=2 --b=3 --w=150 --h=60 --out=base64 --fontpath={{.FONT_DIR}}CabalBold.ttf"
+
+  test_png:
+    aliases: [tpng]
+    cmds:
+      - task: mathb
+      - "{{.BUILD_DIR}}math_captcha.exe --a=2 --b=3 --w=150 --h=60 --out=png --fontpath={{.FONT_DIR}}CabalBold.ttf"
+
+  clean_cache:
+    aliases: [cc]
+    cmds:
+      - go clean -cache
